@@ -1,0 +1,90 @@
+[project]
+name = "argcomplete-snapshot"
+version = "0.1.0"
+description = "Fast Bash completion artifacts for import-heavy argparse and argcomplete CLIs."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Illia Stebelskyi" }]
+keywords = ["argparse", "argcomplete", "autocomplete", "bash", "cli", "completion"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Terminals",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/zelnkup/argcomplete-snapshot"
+Repository = "https://github.com/zelnkup/argcomplete-snapshot"
+Issues = "https://github.com/zelnkup/argcomplete-snapshot/issues"
+
+[project.scripts]
+acs-refresh = "argcomplete_snapshot.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/argcomplete_snapshot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "B",
+  "UP",
+  "N",
+  "ANN",
+  "C4",
+  "SIM",
+  "ARG",
+]
+ignore = [
+  "ANN401",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["argcomplete_snapshot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=argcomplete_snapshot --cov-report=term-missing"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.18.2",
+  "pre-commit>=4.3.0",
+  "pytest>=8.4.2",
+  "pytest-cov>=7.0.0",
+  "ruff>=0.13.0",
+]
+bench = [
+  "argcomplete>=3.6.3",
+  "matplotlib>=3.10.7",
+  "requests>=2.32.5",
+  "shtab>=1.8.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]

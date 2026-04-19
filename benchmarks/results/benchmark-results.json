@@ -1,0 +1,106 @@
+[
+  {
+    "case": "Static option completion",
+    "implementations": {
+      "argcomplete": {
+        "spawn_ms": {
+          "median": 647.65,
+          "p95": 916.41,
+          "min": 548.1
+        },
+        "hot_ms": {
+          "median": 491.1,
+          "p95": 495.35,
+          "min": 477.94
+        }
+      },
+      "snapshot": {
+        "spawn_ms": {
+          "median": 165.43,
+          "p95": 192.28,
+          "min": 155.48
+        },
+        "hot_ms": {
+          "median": 1.77,
+          "p95": 1.77,
+          "min": 1.77
+        }
+      },
+      "shtab": {
+        "spawn_ms": {
+          "median": 95.86,
+          "p95": 105.75,
+          "min": 92.2
+        },
+        "hot_ms": {
+          "median": 23.46,
+          "p95": 25.29,
+          "min": 23.15
+        }
+      }
+    },
+    "shtab_unavailable_reason": "n/a"
+  },
+  {
+    "case": "Static option completion after upgrade",
+    "implementations": {
+      "argcomplete": {
+        "spawn_ms": {
+          "median": 607.52,
+          "p95": 714.56,
+          "min": 567.87
+        },
+        "hot_ms": {
+          "median": 521.68,
+          "p95": 525.55,
+          "min": 521.58
+        }
+      },
+      "snapshot": {
+        "spawn_ms": {
+          "median": 416.46,
+          "p95": 1056.07,
+          "min": 179.57
+        },
+        "hot_ms": {
+          "median": 1.49,
+          "p95": 1.49,
+          "min": 1.49
+        }
+      },
+      "shtab": null
+    },
+    "shtab_unavailable_reason": "not applicable: no auto-refresh"
+  },
+  {
+    "case": "Dynamic option value completion",
+    "implementations": {
+      "argcomplete": {
+        "spawn_ms": {
+          "median": 576.12,
+          "p95": 633.88,
+          "min": 554.73
+        },
+        "hot_ms": {
+          "median": 509.11,
+          "p95": 521.8,
+          "min": 508.68
+        }
+      },
+      "snapshot": {
+        "spawn_ms": {
+          "median": 380.9,
+          "p95": 393.36,
+          "min": 376.29
+        },
+        "hot_ms": {
+          "median": 196.84,
+          "p95": 196.84,
+          "min": 196.84
+        }
+      },
+      "shtab": null
+    },
+    "shtab_unavailable_reason": "not applicable: no dynamic resolver path"
+  }
+]
