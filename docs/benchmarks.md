@@ -31,9 +31,24 @@ Current published medians:
 make benchmark
 ```
 
+## Charts
+
+### Hot path
+
+![Hot path comparison](assets/benchmarks/hot-path-comparison.png)
+
+### Spawned shell
+
+![Spawned shell comparison](assets/benchmarks/spawned-comparison.png)
+
+### Combined latency view
+
+![Latency comparison](assets/benchmarks/latency-comparison.png)
+
 ## Results in the repository
 
 - `benchmarks/results/README.md`
 - `benchmarks/results/benchmark-results.json`
 - `benchmarks/results/hot-path-comparison.png`
+- `benchmarks/results/latency-comparison.png`
 - `benchmarks/results/spawned-comparison.png`
