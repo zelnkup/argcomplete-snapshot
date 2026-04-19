@@ -176,8 +176,7 @@ make benchmark
 ## Development
 
 ```bash
-pip install -e ".[dev]"
-make sync
+pip install -e ".[dev,bench]"
 make check
 make benchmark
 ```
