@@ -1,6 +1,6 @@
 [project]
 name = "argcomplete-snapshot"
-version = "0.1.0"
+version = "1.0.0"
 description = "Fast Bash completion artifacts for import-heavy argparse and argcomplete CLIs."
 readme = "README.md"
 requires-python = ">=3.13"
