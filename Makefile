@@ -1,6 +1,6 @@
 UV := uv
 
-.PHONY: sync fmt lint typecheck test check pre-commit benchmark clean
+.PHONY: sync fmt lint typecheck test check pre-commit benchmark docs docs-serve clean
 
 sync:
 	$(UV) sync
@@ -24,6 +24,12 @@ pre-commit:
 
 benchmark:
 	$(UV) run --group bench python -m benchmarks.run
+
+docs:
+	$(UV) run --group docs mkdocs build --strict
+
+docs-serve:
+	$(UV) run --group docs mkdocs serve
 
 clean:
 	rm -rf .coverage .mypy_cache .pytest_cache .ruff_cache htmlcov

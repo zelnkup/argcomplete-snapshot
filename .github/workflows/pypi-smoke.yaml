@@ -1,0 +1,107 @@
+name: PyPI Smoke Test
+
+on:
+  workflow_run:
+    workflows: ["Publish to PyPI"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package name on PyPI
+        required: false
+        default: argcomplete-snapshot
+      version:
+        description: Optional exact version to install
+        required: false
+        default: ""
+
+jobs:
+  smoke:
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' ||
+        github.event.workflow_run.conclusion == 'success'
+      }}
+    runs-on: ubuntu-latest
+
+    env:
+      PACKAGE_NAME: ${{ inputs.package || 'argcomplete-snapshot' }}
+      PACKAGE_VERSION: ${{ inputs.version || '' }}
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Create virtualenv
+        run: python -m venv .venv-smoke
+
+      - name: Install published package from PyPI
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .venv-smoke/bin/activate
+
+          package_spec="$PACKAGE_NAME"
+          if [[ -n "$PACKAGE_VERSION" ]]; then
+            package_spec="$PACKAGE_NAME==$PACKAGE_VERSION"
+          fi
+
+          for attempt in {1..10}; do
+            if python -m pip install --upgrade pip && python -m pip install --no-cache-dir "$package_spec"; then
+              exit 0
+            fi
+            echo "Install attempt $attempt failed; waiting for PyPI to serve the release..."
+            sleep 30
+          done
+
+          echo "Unable to install $package_spec from PyPI after multiple attempts." >&2
+          exit 1
+
+      - name: Verify import and CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .venv-smoke/bin/activate
+          python -c "import importlib.metadata as m; import argcomplete_snapshot; print(m.version('$PACKAGE_NAME')); print(argcomplete_snapshot.__file__)"
+          acs-refresh --help
+
+      - name: Run end-to-end refresh smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .venv-smoke/bin/activate
+
+          cat > /tmp/acs_fixture_module.py <<'PY'
+          import argparse
+
+          from argcomplete_snapshot import CompletionKind, set_completion
+
+
+          def build_parser() -> argparse.ArgumentParser:
+              parser = argparse.ArgumentParser(prog="demo-cli")
+              parser.add_argument("--output", choices=["json", "yaml"])
+              path = parser.add_argument("--path")
+              set_completion(path, kind=CompletionKind.FILE)
+              return parser
+          PY
+
+          export PYTHONPATH=/tmp
+          acs-refresh refresh \
+            --factory acs_fixture_module:build_parser \
+            --cli-name demo-cli \
+            --distribution demo-cli \
+            --cache-root /tmp/acs-cache \
+            --package-version "${PACKAGE_VERSION:-smoke}"
+
+          acs-refresh print-activation \
+            --factory acs_fixture_module:build_parser \
+            --cli-name demo-cli \
+            --distribution demo-cli \
+            --cache-root /tmp/acs-cache > /tmp/demo-activation.bash
+
+          test -f /tmp/acs-cache/argcomplete-snapshot/demo-cli/snapshot-v1.json
+          test -f /tmp/acs-cache/argcomplete-snapshot/demo-cli/completion-v1.bash
+          test -f /tmp/acs-cache/argcomplete-snapshot/demo-cli/version-stamp
+          grep -q "__acs_bootstrap_demo_cli" /tmp/demo-activation.bash

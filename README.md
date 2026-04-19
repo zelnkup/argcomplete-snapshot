@@ -1,6 +1,7 @@
 # argcomplete-snapshot
 
-![PyPI](https://img.shields.io/pypi/v/argcomplete-snapshot)
+[![pip](https://badge.fury.io/py/argcomplete-snapshot.svg)](https://pypi.org/project/argcomplete-snapshot/)
+[![docs](https://img.shields.io/badge/docs-mkdocs%20material-0A84FF)](https://zelnkup.github.io/argcomplete-snapshot/)
 ![Coverage](https://img.shields.io/badge/coverage-92%25-brightgreen)
 
 ## What

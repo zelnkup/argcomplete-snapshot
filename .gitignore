@@ -8,6 +8,7 @@
 benchmarks/results/workspace/
 build/
 dist/
+site/
 htmlcov/
 *.pyc
 __pycache__/

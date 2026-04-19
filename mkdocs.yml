@@ -1,0 +1,45 @@
+site_name: argcomplete-snapshot
+site_description: Fast Bash completion artifacts for import-heavy argparse and argcomplete CLIs.
+site_url: https://zelnkup.github.io/argcomplete-snapshot/
+repo_url: https://github.com/zelnkup/argcomplete-snapshot
+repo_name: zelnkup/argcomplete-snapshot
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Usage:
+      - Overview: usage/index.md
+      - Activation: usage/activation.md
+      - Dynamic Fallback: usage/dynamic-fallback.md
+  - Reference:
+      - Python API: reference/python-api.md
+      - CLI: reference/cli.md
+      - Cache Layout: reference/cache-layout.md
+  - Benchmarks: benchmarks.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
